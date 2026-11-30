@@ -24,7 +24,7 @@ internal static class OdysseyEngine
         return "OdysseyMP package found. Original game files are read without installing the old DLL or Override scripts.";
     }
 
-    internal static Process Start(string gamePath, LauncherSettings settings, bool headlessCheck = false)
+    internal static Process Start(string gamePath, LauncherSettings settings, bool headlessCheck = false, string? kotor1Path = null)
     {
         Verify(gamePath);
         string profile = Path.Combine(LauncherSettings.DataDirectory, "OdysseyMP", headlessCheck ? "launch-check" : settings.EngineMode);
@@ -33,7 +33,10 @@ internal static class OdysseyEngine
         var start = new ProcessStartInfo(Executable) { WorkingDirectory = profile, UseShellExecute = false, CreateNoWindow = true, WindowStyle = headlessCheck ? ProcessWindowStyle.Hidden : ProcessWindowStyle.Normal };
         foreach (string arg in new[] { "--game", gamePath, "--steam", "1", "--coop-mode", settings.EngineMode,
             "--hud", "k2", "--forcebond-settings", LauncherSettings.FilePath, "--forcebond-debug-menu", settings.DebugMenuEnabled ? "1" : "0", "--run-unfocused", "1" }) start.ArgumentList.Add(arg);
-        start.Environment["FORCEBOND_ROLEPLAY_MENU"] = !headlessCheck && settings.Mode == "roleplay" ? "1" : "0";
+        bool roleplay = !headlessCheck && settings.Mode == "roleplay";
+        // Roleplay needs KOTOR 1 (Daniel, 30 Nov 2026); this throws with the reason when it is not there.
+        foreach (string arg in Kotor1Install.EngineArguments(roleplay, kotor1Path)) start.ArgumentList.Add(arg);
+        start.Environment["FORCEBOND_ROLEPLAY_MENU"] = roleplay ? "1" : "0";
         start.Environment.Remove("FORCEBOND_RUSSIAN_LOCALIZATION");
         start.Environment["FORCEBOND_GAME_LANGUAGE"] = settings.GameLanguage == "ru" ? "ru" : "en";
         start.Environment["FORCEBOND_LOCALIZATION_ROOT"] = Path.Combine(DirectoryPath, "Localization", "ru");

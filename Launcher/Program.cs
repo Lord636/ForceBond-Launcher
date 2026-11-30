@@ -705,8 +705,9 @@ internal sealed class LauncherForm : Form
                 game = OdysseyEngine.FindRunning();
                 if (game is null) {
                     if (AnyGameProcess()) throw new InvalidOperationException("Close the original KOTOR II before starting OdysseyMP.");
+                    string? kotor1 = selected.Mode == "roleplay" ? RequireKotor1() : null;
                     _lastLogPath = Path.Combine(LauncherSettings.DataDirectory, "OdysseyMP", selected.EngineMode, "engine.log");
-                    game = OdysseyEngine.Start(_gamePath, selected);
+                    game = OdysseyEngine.Start(_gamePath, selected, kotor1Path: kotor1);
                     await WaitForMainWindowAsync(game, _shutdown.Token);
                 }
                 SetStatus(discordLaunch ? "Force Bond started. Waiting for the Discord invitation..." : "OdysseyMP started. Load your character, then invite through Steam (F8).", Teal);
@@ -1012,6 +1013,51 @@ internal sealed class LauncherForm : Form
     {
         try { return process.Modules.Cast<ProcessModule>().Any(module => module.ModuleName.Equals("OdysseyMPCoop.dll", StringComparison.OrdinalIgnoreCase)); }
         catch { return false; }
+    }
+
+    private static string Kotor1SettingsFile => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ForceBond", "kotor1.ini");
+
+    // KOTOR 1 for Roleplay: the remembered folder, then every Steam library, then the player's own choice.
+    // Refusing throws, and the player is told why.
+    private string RequireKotor1()
+    {
+        string? found = Kotor1Install.Find(Kotor1Install.ReadRemembered(Kotor1SettingsFile), SteamRoots());
+        if (found is not null) return found;
+        if (MessageBox.Show(this, L.T(Kotor1Install.MissingMessage) + Environment.NewLine + Environment.NewLine + L.T("Choose its folder now?"),
+                "Force Bond", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+        {
+            using var dialog = new FolderBrowserDialog
+            {
+                Description = L.T("Select the Knights of the Old Republic installation folder (the folder containing swkotor.exe)."),
+                UseDescriptionForTitle = true,
+                ShowNewFolderButton = false
+            };
+            if (dialog.ShowDialog(this) == DialogResult.OK)
+            {
+                if (Kotor1Install.IsInstall(dialog.SelectedPath))
+                {
+                    Kotor1Install.Remember(Kotor1SettingsFile, dialog.SelectedPath);
+                    return Path.GetFullPath(dialog.SelectedPath);
+                }
+                MessageBox.Show(this, L.T(Kotor1Install.WrongFolderMessage), "Force Bond", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+        throw new InvalidOperationException(L.T(Kotor1Install.MissingMessage));
+    }
+
+    // The folders Steam is installed in, from the registry and from where steam.exe was found.
+    private List<string> SteamRoots()
+    {
+        var roots = new List<string>();
+        try
+        {
+            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");
+            if (key?.GetValue("SteamPath") is string path) roots.Add(path.Replace('/', Path.DirectorySeparatorChar));
+        }
+        catch (System.Security.SecurityException) { }
+        catch (UnauthorizedAccessException) { }
+        if (_steamExe is not null && Path.GetDirectoryName(_steamExe) is { Length: > 0 } folder) roots.Add(folder);
+        return roots;
     }
 
     private void ChooseGameFolder()

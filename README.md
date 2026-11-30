@@ -41,6 +41,7 @@ On Windows with the .NET 10 SDK, run:
 ```powershell
 dotnet build Launcher/ForceBond.Launcher.csproj
 dotnet build Updater/ForceBond.Updater.csproj
+dotnet run -c Release --project tests/Kotor1InstallCheck   # the launcher's search for KOTOR 1
 ```
 
 The source export includes the Windows launcher and updater. The game engine and game files are distributed separately. Discord authorization and automatic updates are disabled in source builds by default. The official launcher downloads are configured for the official update service.
