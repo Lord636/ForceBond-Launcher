@@ -1,5 +1,645 @@
 [
   {
+    "version": "0.4.38",
+    "date": "2026-12-05",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Harbinger: the engine maintenance console now opens the maintenance door in co-op. After the engine hatch opens, the fuel-line exit can be reached on foot, including from existing checkpoints.",
+        "ru": "Harbinger: терминал обслуживания открывает запертую дверь в коопе. После открытия люка до перехода в топливный склад можно дойти пешком, в том числе со старого чекпоинта.",
+        "uk": "Harbinger: термінал обслуговування відкриває замкнені двері в кооперативі. Після відкриття люка до переходу на паливний склад можна дійти пішки зі старого контрольного збереження."
+      },
+      {
+        "kind": "fixed",
+        "en": "Computer skill checks now use the character operating the terminal, including a companion controlled by the host. The terminal display and dialogue scripts use the same operator.",
+        "ru": "Терминалы проверяют навык персонажа, который ими управляет, включая напарника под управлением хоста. Интерфейс и сюжетные скрипты используют одного оператора.",
+        "uk": "Термінали перевіряють навичку персонажа, який ними керує, зокрема супутника під керуванням хоста. Інтерфейс і сюжетні скрипти використовують одного оператора."
+      },
+      {
+        "kind": "fixed",
+        "en": "Co-op auto-pause triggers once when a hostile NPC starts combat. Switching targets, attacking doors and ending combat rounds no longer trigger it.",
+        "ru": "Автопауза в коопе срабатывает один раз, когда враждебный NPC начинает бой. Смена цели, атаки по дверям и конец боевого раунда больше её не вызывают.",
+        "uk": "Автопауза в кооперативі спрацьовує один раз, коли ворожий NPC починає бій. Зміна цілі, атаки на двері й завершення раунду більше її не викликають."
+      },
+      {
+        "kind": "fixed",
+        "en": "AI companions can resume following after an interrupted action and break off following to help in an active fight.",
+        "ru": "Напарники под управлением ИИ возобновляют следование после прерванного действия и могут прервать следование, чтобы вступить в бой.",
+        "uk": "Супутники під керуванням ШІ відновлюють слідування після перерваної дії та можуть перервати його, щоб вступити в бій."
+      },
+      {
+        "kind": "fixed",
+        "en": "Missing item templates no longer create blank inventory entries. Existing entries with no item name or identifier are hidden from the inventory list.",
+        "ru": "Отсутствующие шаблоны больше не создают пустых предметов. Старые записи без имени и идентификатора скрыты из списка инвентаря.",
+        "uk": "Відсутні шаблони більше не створюють порожніх предметів. Старі записи без імені й ідентифікатора приховано зі списку інвентарю."
+      },
+      {
+        "kind": "fixed",
+        "en": "Burst of Speed clears the afterimage trail's old motion after a sudden relocation and follows the new direction after a sharp turn.",
+        "ru": "Шлейф Burst of Speed сбрасывает старую скорость при резком переносе и следует за новым направлением после резкого поворота.",
+        "uk": "Шлейф Burst of Speed скидає стару швидкість після різкого переміщення та слідує за новим напрямком після різкого повороту."
+      }
+    ]
+  },
+  {
+    "version": "0.4.37",
+    "date": "2026-12-04",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Harbinger progression: using the bridge navicomputer now downloads the orbital drift charts and unlocks the crew quarters without a Computer Use check or spending a spike. In Story+, this also works when the host hands the terminal to a guest.",
+        "ru": "Терминал на мостике Harbinger автоматически загружает карты дрейфа и открывает проход в жилые отсеки без проверки навыка и расхода программы взлома. В Story+ это работает и у гостя, которому хост передал управление терминалом.",
+        "uk": "Термінал на містку Harbinger автоматично завантажує карти дрейфу й відкриває прохід до житлових відсіків без перевірки навички та витрати програми злому. У Story+ це працює й для гостя, якому хост передав керування терміналом."
+      },
+      {
+        "kind": "changed",
+        "en": "Manage Lobby has larger framed portraits, separate character names and account names, status badges, and a distinct End Session action. Story shows both open seats when the host is alone. Story+ shows one open-seat card and the total remaining capacity.",
+        "ru": "В Manage Lobby появились крупные портреты в рамках, отдельные имена персонажей и аккаунтов, отметки статуса и выделенная кнопка завершения сессии. В Story видны оба свободных места, когда хост один. В Story+ показываются одна карточка свободного места и общий счётчик.",
+        "uk": "У Manage Lobby з’явилися більші портрети в рамках, окремі імена персонажів та облікових записів, позначки стану й виділена кнопка завершення сеансу. У Story видно обидва вільні місця, коли хост грає сам. У Story+ показано одну картку вільного місця й загальний лічильник."
+      },
+      {
+        "kind": "fixed",
+        "en": "Lobby layout keeps the player roster on the left and the actions on the right in fullscreen and windowed mode.",
+        "ru": "В полноэкранном и оконном режимах список игроков остаётся слева, а действия хоста справа.",
+        "uk": "У повноекранному й віконному режимах список гравців залишається ліворуч, а дії хоста праворуч."
+      },
+      {
+        "kind": "changed",
+        "en": "Join Co-op now focuses on joining another player. The join screen and address or code prompt match the lobby style. Story and Story+ are selected in the launcher.",
+        "ru": "Экран Join Co-op теперь предназначен для подключения к другому игроку. Экран подключения и поле адреса или кода оформлены в стиле лобби. Story и Story+ выбираются в лаунчере.",
+        "uk": "Екран Join Co-op тепер призначений для підключення до іншого гравця. Екран підключення й поле адреси або коду оформлено в стилі лобі. Story і Story+ вибираються в лаунчері."
+      },
+      {
+        "kind": "changed",
+        "en": "The Story+ guest character picker now shows a large portrait, name, class and level in a separate card, with controls to browse saved profiles, create a character, or join the host.",
+        "ru": "При входе в Story+ гость видит крупный портрет, имя, класс и уровень на отдельной карточке. Можно перелистать сохранённые профили, создать персонажа или подключиться к хосту.",
+        "uk": "Під час входу в Story+ гість бачить великий портрет, ім’я, клас і рівень на окремій картці. Можна перегорнути збережені профілі, створити персонажа або підключитися до хоста."
+      }
+    ]
+  },
+  {
+    "version": "0.4.36",
+    "date": "2026-12-03",
+    "entries": [
+      {
+        "kind": "added",
+        "en": "Story+ guests can choose a saved character before joining or create one if they have no profiles. The selection shows the character portrait when available.",
+        "ru": "В Story+ гость может выбрать сохранённого персонажа перед входом или создать нового, если профилей пока нет. При наличии портрета он виден в окне выбора.",
+        "uk": "У Story+ гість може обрати збереженого персонажа перед входом або створити нового, якщо профілів ще немає. За наявності портрет показано у вікні вибору."
+      },
+      {
+        "kind": "changed",
+        "en": "Manage Lobby shows portraits, character names and player statuses on the left and lobby controls on the right. One row shows the number of open slots and opens invitations in Steam sessions.",
+        "ru": "В управлении лобби слева отображаются портреты, имена персонажей и статусы игроков, справа расположены кнопки управления. Одна строка показывает свободные места и открывает приглашения в Steam-сессии.",
+        "uk": "У керуванні лобі ліворуч показано портрети, імена персонажів і стани гравців, праворуч розташовано кнопки керування. Один рядок показує вільні місця й відкриває запрошення в сеансі Steam."
+      },
+      {
+        "kind": "fixed",
+        "en": "The Harbinger navicomputer shows training and the usable computer-spike and repair-part stacks for the player operating it. A trained Story+ guest can spend a spike from personal inventory and download the charts after the host hands over the terminal.",
+        "ru": "Навигационный компьютер «Предвестника» показывает навык и доступные стопки программ взлома и запчастей для оператора. Гость Story+ с изученным навыком может потратить свою программу и скачать карты после передачи терминала хостом.",
+        "uk": "Навігаційний комп’ютер «Провісника» показує навичку й доступні стоси програм злому та запчастин для оператора. Гість Story+ із вивченою навичкою може витратити власну програму й завантажити карти після передачі термінала хостом."
+      },
+      {
+        "kind": "fixed",
+        "en": "The host's original character is hidden on guest screens when the host controls T3 during the Peragus story segment, including when loading a save from that segment.",
+        "ru": "Основной персонаж хоста скрывается у гостей, пока хост управляет T3 на Перагусе, в том числе при загрузке сохранения из этого эпизода.",
+        "uk": "Основний персонаж хоста приховується в гостей, поки хост керує T3 на Перагусі, зокрема під час завантаження збереження з цього епізоду."
+      },
+      {
+        "kind": "added",
+        "en": "Players trained in Demolitions can select a mine from the target menu to breach eligible locks on doors and containers. Protected story locks and locks that require a key are excluded.",
+        "ru": "Игроки с изученным навыком «Подрыв» могут выбрать мину в меню цели для подрыва подходящих замков дверей и контейнеров. Сюжетные замки и замки, требующие ключ, защищены.",
+        "uk": "Гравці з вивченою навичкою підриву можуть вибрати міну в меню цілі для підриву відповідних замків дверей і контейнерів. Сюжетні замки й замки, що потребують ключа, захищені."
+      },
+      {
+        "kind": "fixed",
+        "en": "Flurry and related melee feats resolve the authored animation variants in KOTOR II. Weapons without a matching special clip, such as the plasma torch, use a compatible strike animation.",
+        "ru": "Flurry и другие специальные атаки ближнего боя подбирают оригинальные варианты анимации KOTOR II. Для оружия без подходящего специального клипа, например плазменного резака, используется совместимая анимация удара.",
+        "uk": "Flurry та інші спеціальні атаки ближнього бою підбирають оригінальні варіанти анімацій KOTOR II. Для зброї без відповідного спеціального кліпу, як-от плазмового різака, використовується сумісна анімація удару."
+      },
+      {
+        "kind": "fixed",
+        "en": "Guests no longer restart audio for dialogue lines they receive after the host has finished them. Dialogue voice starts are recorded in sound-cue diagnostics.",
+        "ru": "У гостя не запускается озвучка реплики, которую хост уже закончил к моменту получения. Запуски озвучки записываются в диагностику звука.",
+        "uk": "У гостя не запускається озвучення репліки, яку хост уже завершив на момент отримання. Запуски озвучення записуються в діагностику звуку."
+      },
+      {
+        "kind": "fixed",
+        "en": "A blocked dialogue shot now falls back to a clean close-up. Characters also resume their ordinary animation after leaving a scripted pose.",
+        "ru": "Если кадр диалога перекрыт, камера строит новый крупный план. Персонажи возвращаются к обычной анимации после выхода из постановочной позы.",
+        "uk": "Якщо кадр діалогу перекрито, камера будує новий крупний план. Персонажі повертаються до звичайної анімації після виходу з постановочної пози."
+      },
+      {
+        "kind": "fixed",
+        "en": "Rebuilding a guest's equipment from the character sheet keeps the current and maximum HP and Force points received from the host.",
+        "ru": "Пересборка экипировки гостя сохраняет текущие и максимальные HP и очки Силы, полученные от хоста.",
+        "uk": "Перебудова спорядження гостя зберігає поточні та максимальні HP й очки Сили, отримані від хоста."
+      }
+    ]
+  },
+  {
+    "version": "0.4.35",
+    "date": "2026-12-02",
+    "entries": [
+      {"kind":"fixed","en":"Fixed the Peragus crash after the two assassins appear. Their scripted Stealth action now runs when they have no optional item equipped.","ru":"Исправлен вылет на Перагусе после появления двух ассасинов. Их скрипт скрытности теперь работает без необязательного предмета.","uk":"Виправлено виліт на Перагусі після появи двох асасинів. Їхній скрипт скритності тепер працює без необов’язкового предмета."},
+      {"kind":"fixed","en":"In Story, terminal scripts now find computer spikes in the shared inventory when a guest operates the Harbinger navicomputer.","ru":"В Story скрипты терминалов видят программы вторжения в общем инвентаре, когда навигационным компьютером Предвестника управляет гость.","uk":"У Story скрипти терміналів бачать програми вторгнення в спільному інвентарі, коли навігаційним комп’ютером Предвісника керує гість."},
+      {"kind":"changed","en":"The main menu highlights Join Co-op. The pause menu shows Manage Lobby with a player count for hosts and Co-op Session for guests. The Steam lobby lists connected players and puts Invite Friends first.","ru":"В главном меню выделена кнопка входа в кооператив. В меню паузы хост видит управление лобби и число игроков, а гость видит свою сессию. В лобби Steam отображаются подключённые игроки, а приглашение друзей стоит первым.","uk":"У головному меню виділено кнопку входу в кооператив. У меню паузи хост бачить керування лобі та кількість гравців, а гість бачить свою сесію. У лобі Steam показано підключених гравців, а запрошення друзів стоїть першим."},
+      {"kind":"changed","en":"Key Mapping now calls the chat binding Co-op Chat. Pings show distance and indicate the direction of off-screen markers.","ru":"В настройках управления клавиша чата подписана Co-op Chat. Пинги показывают расстояние и направление до меток за пределами экрана.","uk":"У налаштуваннях керування клавішу чату підписано Co-op Chat. Пінги показують відстань і напрямок до позначок за межами екрана."}
+    ]
+  },
+  {
+    "version": "0.4.34",
+    "date": "2026-12-01",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "The KOTOR II workbench now supports native upgrade slots for lightsabers, blasters, melee weapons and armor. Available slots depend on the item type and upgrade level.",
+        "ru": "Верстак поддерживает оригинальные слоты улучшений KOTOR II для световых мечей, бластеров, оружия ближнего боя и брони. Доступные слоты зависят от типа и уровня предмета.",
+        "uk": "Верстак підтримує оригінальні слоти поліпшень KOTOR II для світлових мечів, бластерів, зброї ближнього бою та броні. Доступні слоти залежать від типу й рівня предмета."
+      },
+      {
+        "kind": "fixed",
+        "en": "The workbench previews added and removed bonuses before Assemble. Removing an installed part returns it to inventory.",
+        "ru": "Верстак показывает, какие бонусы появятся или исчезнут после сборки. Снятая деталь возвращается в инвентарь.",
+        "uk": "Верстак показує, які бонуси з’являться або зникнуть після збирання. Знята деталь повертається до інвентарю."
+      },
+      {
+        "kind": "fixed",
+        "en": "Guests install parts into the exact slot they select. Equipped upgrades and blade colors update in the guest equipment screen, and installed parts are retained when the guest character is rebuilt.",
+        "ru": "Деталь гостя устанавливается в выбранный слот. Окно экипировки гостя показывает установленные детали и цвет клинка, а улучшения сохраняются при пересоздании персонажа.",
+        "uk": "Деталь гостя встановлюється у вибраний слот. Вікно спорядження гостя показує встановлені деталі й колір клинка, а поліпшення зберігаються під час відтворення персонажа."
+      },
+      {
+        "kind": "fixed",
+        "en": "If a previously unavailable weapon becomes available again and its slot is occupied, the guest keeps the equipped weapon and receives the recovered one in inventory.",
+        "ru": "Если ранее недоступное оружие гостя снова загружается, а его слот занят, надетое оружие остаётся на месте, а восстановленное попадает в инвентарь.",
+        "uk": "Якщо раніше недоступна зброя гостя знову завантажується, а її слот зайнятий, споряджена зброя залишається на місці, а відновлена потрапляє до інвентарю."
+      },
+      {
+        "kind": "fixed",
+        "en": "Switching the controlled character clears the guest position prediction from the previous character. The ping binding appears as Co-op Ping in Controls.",
+        "ru": "При смене управляемого персонажа сбрасывается поправка позиции от предыдущего персонажа гостя. Клавиша пинга подписана Co-op Ping в настройках управления.",
+        "uk": "Під час зміни керованого персонажа скидається поправка позиції від попереднього персонажа гостя. Клавіша пінгу підписана Co-op Ping у налаштуваннях керування."
+      },
+      {
+        "kind": "fixed",
+        "en": "Scripted searches for the nearest object return no result when given a missing target or a non-positive result index.",
+        "ru": "Скриптовый поиск ближайшего объекта безопасно возвращает пустой результат при отсутствующей цели или неположительном номере результата.",
+        "uk": "Пошук найближчого об’єкта зі скрипту безпечно повертає порожній результат за відсутньої цілі або недодатного номера результату."
+      },
+      {
+        "kind": "changed",
+        "en": "The network protocol changed. The host and all guests need this build to play together.",
+        "ru": "Изменился сетевой протокол. Для совместной игры хосту и всем гостям нужна эта сборка.",
+        "uk": "Змінився мережевий протокол. Для спільної гри хосту й усім гостям потрібна ця збірка."
+      }
+    ]
+  },
+  {
+    "version": "0.4.33",
+    "date": "2026-11-30",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Dialogue scenes fall back to framing the current speakers when a scripted static camera is missing.",
+        "ru": "Если статическая камера отсутствует, сцена показывает текущих собеседников.",
+        "uk": "Якщо статична камера відсутня, сцена показує поточних співрозмовників."
+      },
+      {
+        "kind": "changed",
+        "en": "Includes co-op updates to guest dialogue, animation, Force points, shield damage routing and party ready indicators.",
+        "ru": "Включены изменения диалогов и анимаций гостей, очков Силы, обработки урона по щитам и индикаторов готовности группы.",
+        "uk": "Включено зміни діалогів і анімацій гостей, очок Сили, обробки шкоди по щитах та індикаторів готовності групи."
+      },
+      {
+        "kind": "testing",
+        "en": "The reported Peragus cutscene crash still needs in-game verification.",
+        "ru": "Вылет в катсцене на Перагусе ещё предстоит проверить в игре.",
+        "uk": "Виліт у катсцені на Перагусі ще потрібно перевірити в грі."
+      }
+    ]
+  },
+  {
+    "version": "0.4.32",
+    "date": "2026-11-30",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Prevented trigger scripts from invalidating the active trigger scan.",
+        "ru": "Скрипты триггеров больше не сбивают текущий обход триггеров.",
+        "uk": "Скрипти тригерів більше не переривають поточний обхід тригерів."
+      },
+      {
+        "kind": "fixed",
+        "en": "Guests now play dialogue lip animations independently of host body animation updates.",
+        "ru": "У гостей восстановлена анимация губ в диалогах.",
+        "uk": "У гостей відновлено анімацію губ у діалогах."
+      },
+      {
+        "kind": "fixed",
+        "en": "Restored the security camera filter and translucent miner recordings on Peragus.",
+        "ru": "Восстановлен фильтр камер наблюдения и добавлена полупрозрачность записей шахтёров на Перагусе.",
+        "uk": "Відновлено фільтр камер спостереження та додано напівпрозорість записам шахтарів на Перагусі."
+      },
+      {
+        "kind": "fixed",
+        "en": "Workbench assembly rejects stale edits or missing parts before consuming items. Guest workbenches preserve separate stacks.",
+        "ru": "Верстак отклоняет устаревшие изменения и отменяет сборку при нехватке деталей. У гостя сохраняются отдельные стопки.",
+        "uk": "Верстак відхиляє застарілі зміни та скасовує складання за браку деталей. У гостя зберігаються окремі стоси."
+      },
+      {
+        "kind": "fixed",
+        "en": "Eligible KOTOR II lightsabers can now appear for colour crystal replacement without legacy item properties.",
+        "ru": "Подходящие мечи KOTOR II доступны для замены цветового кристалла без свойств формата KOTOR I.",
+        "uk": "Відповідні мечі KOTOR II доступні для заміни кольорового кристала без властивостей формату KOTOR I."
+      },
+      {
+        "kind": "testing",
+        "en": "The reported Peragus cutscene crash and full KOTOR II upgrade slot support remain open.",
+        "ru": "Сообщение о вылете после катсцены на Перагусе и полная поддержка слотов улучшений KOTOR II остаются открытыми.",
+        "uk": "Звіт про виліт після сюжетної сцени на Перагусі та повна підтримка слотів покращень KOTOR II залишаються відкритими."
+      }
+    ]
+  },
+  {
+    "version": "0.4.31",
+    "date": "2026-11-30",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Fixed a crash when a perception script spawns NPCs during a visibility scan.",
+        "ru": "Исправлен вылет при появлении NPC во время проверки видимости.",
+        "uk": "Виправлено виліт під час появи NPC під час перевірки видимості."
+      },
+      {
+        "kind": "fixed",
+        "en": "Doors and containers now apply hardness to physical damage. Learned special attacks can be selected against bashable locks in co-op.",
+        "ru": "Двери и контейнеры теперь учитывают прочность при физическом уроне. В кооперативе против разрушаемых замков доступны изученные спецатаки.",
+        "uk": "Двері й контейнери тепер враховують міцність під час фізичної шкоди. У кооперативі проти замків, які можна зламати, доступні вивчені спецатаки."
+      },
+      {
+        "kind": "testing",
+        "en": "The reported Peragus cutscene crash and guest position rollbacks are still under investigation.",
+        "ru": "Продолжается проверка вылета после сцены на Перагусе и откатов позиции гостя.",
+        "uk": "Триває перевірка вильоту після сцени на Перагусі та відкатів позиції гостя."
+      }
+    ]
+  },
+  {
+    "version": "0.4.30",
+    "date": "2026-11-29",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Guests can recover mines through the host. Disarming and recovery now require a trained Demolitions skill.",
+        "ru": "Гости могут забирать мины через хост. Обезвреживание и извлечение требуют изученного Подрыва.",
+        "uk": "Гості можуть забирати міни через хост. Знешкодження й вилучення потребують вивченої навички Підрив."
+      },
+      {
+        "kind": "fixed",
+        "en": "Combat autopause events now respect their settings. Opening menus never triggers autopause in co-op.",
+        "ru": "События боевой автопаузы учитывают настройки. Открытие меню не вызывает автопаузу в кооперативе.",
+        "uk": "Події бойової автопаузи враховують налаштування. Відкриття меню не викликає автопаузу в кооперативі."
+      },
+      {
+        "kind": "fixed",
+        "en": "Buff and debuff icons now reach guest portraits and disappear when effects end. Nested linked effects retain their icons.",
+        "ru": "Значки бафов и дебафов передаются гостям и исчезают после окончания эффектов. Исправлены значки вложенных связанных эффектов.",
+        "uk": "Значки бафів і дебафів передаються гостям і зникають після завершення ефектів. Виправлено значки вкладених пов’язаних ефектів."
+      },
+      {
+        "kind": "fixed",
+        "en": "Downed guest characters retain their knockout state and previous position when rebuilt after a save or conversation in the same area.",
+        "ru": "При временном пересоздании после сохранения или разговора в той же локации павшие гости сохраняют нокаут и прежнюю позицию.",
+        "uk": "Під час тимчасового відтворення після збереження або розмови в тій самій локації полеглі гості зберігають нокаут і попередню позицію."
+      }
+    ]
+  },
+  {
+    "version": "0.4.29",
+    "date": "2026-11-29",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Different engine builds cannot join each other; unknown build identities are rejected. Identical builds remain compatible across installation paths and languages.",
+        "ru": "Разные сборки движка не могут подключаться друг к другу; неопределённая версия отклоняется. Одинаковые сборки совместимы независимо от папки установки и языка.",
+        "uk": "Різні збірки рушія не можуть підключатися одна до одної; невизначена версія відхиляється. Однакові збірки сумісні незалежно від папки встановлення й мови."
+      },
+      {
+        "kind": "fixed",
+        "en": "Characters stop at static obstacles without automatically sliding sideways.",
+        "ru": "Персонажи останавливаются перед препятствиями без автоматического скольжения в сторону.",
+        "uk": "Персонажі зупиняються перед перешкодами без автоматичного ковзання вбік."
+      },
+      {
+        "kind": "fixed",
+        "en": "Improved Flurry and Rapid Shot retain their correct attack categories when retail metadata is missing.",
+        "ru": "Улучшенные серии ударов и скорострельность сохраняют правильные категории атак при пропусках в оригинальных таблицах.",
+        "uk": "Покращені серії ударів і швидкісна стрільба зберігають правильні категорії атак за пропусків в оригінальних таблицях."
+      },
+      {
+        "kind": "fixed",
+        "en": "Workbench crafting includes component recipes from all five standard item groups.",
+        "ru": "Крафт на верстаке включает рецепты за компоненты из всех пяти стандартных групп предметов.",
+        "uk": "Крафт на верстаті включає рецепти за компоненти з усіх п’яти стандартних груп предметів."
+      },
+      {
+        "kind": "fixed",
+        "en": "Dialogue framing follows animated camera and speech anchors.",
+        "ru": "Камера диалогов учитывает текущее положение анимированных точек камеры и говорящего.",
+        "uk": "Камера діалогів враховує поточне положення анімованих точок камери й мовця."
+      },
+      {
+        "kind": "fixed",
+        "en": "The inactive main character is hidden while controlling a companion in KOTOR II, except during authored stunt scenes.",
+        "ru": "При управлении спутником в KOTOR II неактивный главный герой скрывается, кроме постановочных сцен.",
+        "uk": "Під час керування супутником у KOTOR II неактивний головний герой приховується, крім постановочних сцен."
+      },
+      {
+        "kind": "fixed",
+        "en": "Mine placement requires a trained Demolitions skill on both host and guest.",
+        "ru": "Установка мин требует изученного навыка Подрыв у хоста и гостей.",
+        "uk": "Встановлення мін потребує вивченої навички Підрив у хоста й гостей."
+      }
+    ]
+  },
+  {
+    "version": "0.4.28",
+    "date": "2026-11-29",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Fixed crashes caused by scripts creating or removing actors during heartbeat and spawn processing.",
+        "ru": "Исправлены причины вылетов при создании и удалении персонажей скриптами во время обработки событий.",
+        "uk": "Виправлено причини вильотів під час створення й видалення персонажів скриптами при обробці подій."
+      },
+      {
+        "kind": "fixed",
+        "en": "Movement now respects flat collision outlines on furniture, including workbenches, terminals and containers. Edge entry, sliding and rotated objects are handled.",
+        "ru": "Движение учитывает плоские контуры коллизии мебели, включая верстаки, терминалы и хранилища. Учтены край контура, скольжение и повёрнутые объекты.",
+        "uk": "Рух враховує плоскі контури колізії меблів, зокрема верстатів, терміналів і сховищ. Враховано край контуру, ковзання й повернуті об’єкти."
+      },
+      {
+        "kind": "fixed",
+        "en": "Equipment updates keep the existing item when its replacement template cannot load. Unavailable guest items retain their saved properties across character reconstruction.",
+        "ru": "При ошибке загрузки замены экипировки прежний предмет больше не удаляется. Недоступные предметы гостя сохраняют свои данные при повторном создании персонажа.",
+        "uk": "За помилки завантаження заміни спорядження попередній предмет більше не видаляється. Недоступні предмети гостя зберігають свої дані під час повторного створення персонажа."
+      },
+      {
+        "kind": "fixed",
+        "en": "Failed guest reconstruction now cleans up unfinished actors and items instead of leaving them registered in the world.",
+        "ru": "При неудачном создании гостя незавершённые персонажи и предметы теперь удаляются из реестра мира.",
+        "uk": "За невдалого створення гостя незавершені персонажі та предмети тепер видаляються з реєстру світу."
+      },
+      {
+        "kind": "added",
+        "en": "Shared quest races are controlled by the player who initiated the event, whether host or guest. Other players spectate; authored quest outcomes and rewards are preserved.",
+        "ru": "В общих квестовых гонках транспортом управляет тот, кто запустил событие: хост или гость. Остальные наблюдают; квестовые результаты и награды сохраняются.",
+        "uk": "У спільних квестових перегонах транспортом керує той, хто запустив подію: хост або гість. Інші спостерігають; квестові результати й нагороди зберігаються."
+      }
+    ]
+  },
+  {
+    "version": "0.4.27",
+    "date": "2026-11-24",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "F5 checkpoints are now tied to the current character. Repeated saves update that character's checkpoint without replacing another character's checkpoint.",
+        "ru": "Чекпоинты F5 теперь привязаны к текущему персонажу. Повторное сохранение обновляет его чекпоинт, не заменяя чекпоинт другого персонажа.",
+        "uk": "Чекпоїнти F5 тепер прив’язані до поточного персонажа. Повторне збереження оновлює його чекпоїнт, не замінюючи чекпоїнт іншого персонажа."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed Switch Character in the save browser. Retry and last-save selection now respect the current character.",
+        "ru": "Исправлена кнопка Switch Character в списке сохранений. Повторная попытка и выбор последнего сохранения учитывают текущего персонажа.",
+        "uk": "Виправлено кнопку Switch Character у списку збережень. Повторна спроба й вибір останнього збереження враховують поточного персонажа."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed reused damage effects applying another target's shield and resistance results. Defenses are now evaluated separately for each target and application.",
+        "ru": "Исправлено применение результатов щита и сопротивлений другой цели при повторном использовании эффекта урона. Защита рассчитывается отдельно для каждой цели и каждого применения.",
+        "uk": "Виправлено застосування результатів щита й опорів іншої цілі під час повторного використання ефекту шкоди. Захист обчислюється окремо для кожної цілі та кожного застосування."
+      },
+      {
+        "kind": "fixed",
+        "en": "Experience earned while temporarily controlling T3 now also reaches the main character.",
+        "ru": "Опыт, полученный во время временного управления T3, теперь начисляется и основному персонажу.",
+        "uk": "Досвід, отриманий під час тимчасового керування T3, тепер нараховується й основному персонажу."
+      },
+      {
+        "kind": "fixed",
+        "en": "Datapad windows and contextual messages triggered by guest interactions now open for the initiating guest instead of the host in Story and Story+.",
+        "ru": "Окна датападов и контекстные сообщения, вызванные взаимодействием гостя, теперь открываются у этого гостя вместо хоста в Story и Story+.",
+        "uk": "Вікна датападів і контекстні повідомлення, викликані взаємодією гостя, тепер відкриваються в цього гостя замість хоста в Story та Story+."
+      }
+    ]
+  },
+  {
+    "version": "0.4.26",
+    "date": "2026-11-23",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Fixed selection of the mining-tunnel access panel and collision with closed containment fields.",
+        "ru": "Исправлены выбор панели доступа в шахтах и столкновения с закрытыми защитными полями.",
+        "uk": "Виправлено вибір панелі доступу в шахтах і зіткнення із закритими захисними полями."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed save-slot selection when saving again to an existing slot.",
+        "ru": "Исправлен выбор существующего слота при повторном сохранении.",
+        "uk": "Виправлено вибір наявного слота під час повторного збереження."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed host level-up interrupting guests. Character names are now preserved on the level-up screen.",
+        "ru": "Повышение уровня хоста больше не прерывает игру гостей. Экран повышения уровня сохраняет имя персонажа.",
+        "uk": "Підвищення рівня хоста більше не перериває гру гостей. Екран підвищення рівня зберігає ім’я персонажа."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed refunding permanent skill ranks and resetting the available skill-point budget by returning to an earlier level-up screen.",
+        "ru": "Исправлены возврат постоянных рангов навыков и сброс бюджета очков при возврате между экранами повышения уровня.",
+        "uk": "Виправлено повернення постійних рангів навичок і скидання бюджету очок під час повернення між екранами підвищення рівня."
+      },
+      {
+        "kind": "fixed",
+        "en": "Terminal control now stays with the initiating player after viewing camera feeds or recordings.",
+        "ru": "После просмотра камер или записей управление терминалом остаётся у игрока, начавшего взаимодействие.",
+        "uk": "Після перегляду камер або записів керування терміналом залишається у гравця, який почав взаємодію."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed incorrect alignment checks in Atton dialogue. Missing or failed condition scripts no longer unlock dialogue branches.",
+        "ru": "Исправлены неправильные проверки склонности в диалогах Эттона. Отсутствующий или ошибочный скрипт условия больше не открывает ветку диалога.",
+        "uk": "Виправлено неправильні перевірки схильності в діалогах Еттона. Відсутній або помилковий скрипт умови більше не відкриває гілку діалогу."
+      },
+      {
+        "kind": "fixed",
+        "en": "Usable items now respect character restrictions for host and guests, including medpacs, droid repair kits and Droid Shock Arm. HUD choices use the same rules.",
+        "ru": "Используемые предметы учитывают ограничения персонажа у хоста и гостей, включая аптечки, ремонтные наборы дроидов и Droid Shock Arm. HUD использует те же правила.",
+        "uk": "Використовувані предмети враховують обмеження персонажа в хоста й гостей, зокрема аптечки, ремонтні набори дроїдів і Droid Shock Arm. HUD використовує ті самі правила."
+      },
+      {
+        "kind": "fixed",
+        "en": "Mine placement now stops when the destination is unreachable and rejects stale commands for spent or transferred mines.",
+        "ru": "Установка мины прекращается при недоступной точке. Старые команды для потраченных или переданных мин отклоняются.",
+        "uk": "Встановлення міни припиняється, якщо точка недоступна. Старі команди для витрачених або переданих мін відхиляються."
+      }
+    ]
+  },
+  {
+    "version": "0.4.25",
+    "date": "2026-11-22",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Guest weapon-draw animations triggered with X are now visible to the host in Story and Story+.",
+        "ru": "Анимация оружия по X у гостя теперь видна хосту в Story и Story+.",
+        "uk": "Анімацію зброї за клавішею X у гостя тепер бачить хост у Story та Story+."
+      },
+      {
+        "kind": "added",
+        "en": "Added the original combat-behavior selector to the KOTOR II HUD, separate from lightsaber and Force forms. Behavior is selected per character and synchronized with the host.",
+        "ru": "В HUD KOTOR II добавлен оригинальный выбор боевого поведения отдельно от форм меча и Силы. Режим выбирается для своего персонажа и синхронизируется с хостом.",
+        "uk": "До HUD KOTOR II додано оригінальний вибір бойової поведінки окремо від форм меча та Сили. Режим обирається для свого персонажа й синхронізується з хостом."
+      },
+      {
+        "kind": "fixed",
+        "en": "Lightsaber and Force forms are hidden for characters without a Force-using class. The Character screen and HUD now select the same character behavior.",
+        "ru": "Формы меча и Силы скрыты у персонажей без класса, использующего Силу. Кнопка Scripts в Character и HUD теперь выбирают одно и то же поведение персонажа.",
+        "uk": "Форми меча та Сили приховано для персонажів без класу, що використовує Силу. Кнопка Scripts у Character та HUD тепер обирають ту саму поведінку персонажа."
+      },
+      {
+        "kind": "changed",
+        "en": "Expanded Russian text localization to 16.82%, including conversations, item and object names, Force-power descriptions, terminal messages and crafting help. Original voice acting is unchanged.",
+        "ru": "Русский перевод расширен до 16,82%: диалоги, названия предметов и объектов, описания способностей Силы, сообщения терминалов и подсказки создания предметов. Оригинальная озвучка сохранена.",
+        "uk": "Російський переклад розширено до 16,82%: діалоги, назви предметів та об’єктів, описи здібностей Сили, повідомлення терміналів і підказки створення предметів. Оригінальне озвучення збережено."
+      }
+    ]
+  },
+  {
+    "version": "0.4.24",
+    "date": "2026-11-22",
+    "entries": [
+      {
+        "kind": "added",
+        "en": "In Story, guests can initiate shared NPC conversations and terminal sessions. The initiator chooses replies and supplies the skills used by dialogue checks.",
+        "ru": "В Story гость может начинать общие диалоги с NPC и пользоваться терминалами. Ответы выбирает инициатор, проверки используют навыки его персонажа.",
+        "uk": "У Story гість може починати спільні діалоги з NPC та користуватися терміналами. Відповіді обирає ініціатор, перевірки використовують навички його персонажа."
+      },
+      {
+        "kind": "added",
+        "en": "Dialogue and terminal screens now show who is in control. Added English, Russian and Ukrainian labels.",
+        "ru": "В диалогах и терминалах отображается управляющий игрок. Добавлены подписи на английском, русском и украинском языках.",
+        "uk": "У діалогах і терміналах відображається гравець, який керує. Додано підписи англійською, російською та українською мовами."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed terminal skill displays for observers, missing terminal text, and guest mouse selection of replies. Control returns to the host if the initiating guest disconnects.",
+        "ru": "Исправлены значения навыков у наблюдателей, исчезновение текста терминала и выбор ответов мышью у гостя. При отключении инициатора управление возвращается хосту.",
+        "uk": "Виправлено значення навичок у спостерігачів, зникнення тексту термінала та вибір відповідей мишею в гостя. Якщо ініціатор від’єднується, керування повертається хосту."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed HUD access to equipped usable items for host and guest, including shields and stealth units. Item icons now blend transparently.",
+        "ru": "Исправлено использование надетых активируемых предметов через HUD у хоста и гостя, включая щиты и маскировочные пояса. Исправлена прозрачность иконок предметов.",
+        "uk": "Виправлено використання вдягнених активованих предметів через HUD у хоста й гостя, зокрема щитів і маскувальних поясів. Виправлено прозорість іконок предметів."
+      },
+      {
+        "kind": "fixed",
+        "en": "Restored the initial Jedi forms in KOTOR II. Fixed duplicate combat-script button text and removed the clipped ping text from the HUD corner.",
+        "ru": "Восстановлены начальные формы Jedi в KOTOR II. Исправлено наложение текста кнопки боевого скрипта, убрана обрезанная надпись пинга в углу HUD.",
+        "uk": "Відновлено початкові форми Jedi у KOTOR II. Виправлено накладання тексту кнопки бойового скрипту, прибрано обрізаний напис пінгу в куті HUD."
+      },
+      {
+        "kind": "changed",
+        "en": "Force-power refusals now distinguish an unlearned power from insufficient Force points and show the required and available FP.",
+        "ru": "Сообщения об отказе способности Силы различают неизученную способность и нехватку очков, показывая требуемое и доступное количество FP.",
+        "uk": "Повідомлення про відмову здібності Сили розрізняють невивчену здібність і нестачу очок та показують потрібну й доступну кількість FP."
+      }
+    ]
+  },
+  {
+    "version": "0.4.23",
+    "date": "2026-11-22",
+    "entries": [
+      {
+        "kind": "added",
+        "en": "Hosts can save a checkpoint with F5.",
+        "ru": "Хост может сохранить чекпоинт клавишей F5.",
+        "uk": "Хост може зберегти контрольну точку клавішею F5."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed T3 dialogue positioning and guest visibility during scripted character segments. In Story, guests watch the host-controlled character during these segments.",
+        "ru": "Исправлены позиции участников диалога T3 и видимость сюжетного персонажа у гостя. В Story гость наблюдает за персонажем под управлением хоста на таких этапах.",
+        "uk": "Виправлено позиції учасників діалогу T3 та видимість сюжетного персонажа в гостя. У Story гість спостерігає за персонажем під керуванням хоста на таких етапах."
+      },
+      {
+        "kind": "added",
+        "en": "In Story, guests can watch the host play Pazaak. Story+ keeps personal character control and does not force host spectating.",
+        "ru": "В Story гость может наблюдать за игрой хоста в пазаак. В Story+ сохраняется управление своим персонажем без принудительного наблюдения за хостом.",
+        "uk": "У Story гість може спостерігати за грою хоста в пазаак. У Story+ зберігається керування власним персонажем без примусового спостереження за хостом."
+      },
+      {
+        "kind": "fixed",
+        "en": "Restored the dedicated lightsaber and Force forms slot in the KOTOR II HUD for host and guest.",
+        "ru": "Восстановлен отдельный слот форм светового меча и Силы в HUD KOTOR II у хоста и гостя.",
+        "uk": "Відновлено окремий слот форм світлового меча та Сили в HUD KOTOR II у хоста й гостя."
+      },
+      {
+        "kind": "fixed",
+        "en": "Character alignment now refreshes while the page is open and displays its value from 0 to 100. Fixed combat-ready pose handling and guest combat-state replication.",
+        "ru": "Шкала стороны в Character обновляется в открытом окне и показывает значение от 0 до 100. Исправлены позы боевой готовности и передача боевого состояния гостю.",
+        "uk": "Шкала сторони в Character оновлюється у відкритому вікні та показує значення від 0 до 100. Виправлено пози бойової готовності й передачу бойового стану гостю."
+      },
+      {
+        "kind": "fixed",
+        "en": "Improved guest combat-script button handling. Story+ scene triggers no longer use the Story host-only restriction.",
+        "ru": "Исправлена обработка кнопки боевого скрипта у гостя. Для запуска сцен в Story+ убрано ограничение приоритетом хоста из Story.",
+        "uk": "Виправлено обробку кнопки бойового скрипту в гостя. Для запуску сцен у Story+ прибрано обмеження пріоритетом хоста зі Story."
+      }
+    ]
+  },
+  {
+    "version": "0.4.22",
+    "date": "2026-11-21",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Fixed Beta Access closing immediately for users already signed in. Automatic update prompts now follow a new sign-in or an explicit update request. Prevented overlapping access checks from repeated clicks.",
+        "ru": "Исправлено мгновенное закрытие Beta Access при сохранённом входе. Автоматическое предложение обновления теперь появляется после новой авторизации или явного запроса обновления. Повторные нажатия больше не запускают параллельные проверки доступа.",
+        "uk": "Виправлено миттєве закриття Beta Access за збереженого входу. Автоматична пропозиція оновлення тепер з’являється після нової авторизації або явного запиту оновлення. Повторні натискання більше не запускають паралельні перевірки доступу."
+      }
+    ]
+  },
+  {
+    "version": "0.4.21",
+    "date": "2026-11-21",
+    "entries": [
+      {
+        "kind": "fixed",
+        "en": "Fixed Story loading a guest character from another campaign. Guest selection now uses the host campaign record, or requests a new character when no record exists. Starting a new Story campaign clears the previous live guest records.",
+        "ru": "Исправлена загрузка гостевого персонажа из другой кампании в Story. Теперь используется запись кампании хоста, а при её отсутствии предлагается создать нового персонажа. При запуске новой кампании Story прежние активные записи гостей сбрасываются.",
+        "uk": "Виправлено завантаження гостьового персонажа з іншої кампанії у Story. Тепер використовується запис кампанії хоста, а за його відсутності пропонується створити нового персонажа. Під час запуску нової кампанії Story попередні активні записи гостей скидаються."
+      },
+      {
+        "kind": "fixed",
+        "en": "Fixed Discord access-check timeouts on slower connections. Requests reuse connections and have separate time limits; access checks can be retried without repeating a saved sign-in.",
+        "ru": "Исправлены тайм-ауты проверки доступа Discord на медленных соединениях. Запросы используют общее соединение и отдельные лимиты времени; проверку можно повторить без новой авторизации, если вход уже сохранён.",
+        "uk": "Виправлено тайм-аути перевірки доступу Discord на повільних з’єднаннях. Запити повторно використовують з’єднання й мають окремі часові ліміти; перевірку можна повторити без повторної авторизації."
+      },
+      {
+        "kind": "fixed",
+        "en": "The launcher automatically offers the update after access is confirmed. Improved missing-engine guidance before the first installation.",
+        "ru": "После подтверждения доступа лаунчер автоматически предлагает обновление. Уточнены сообщения об отсутствующем движке до первой установки.",
+        "uk": "Після підтвердження доступу лаунчер автоматично пропонує оновлення. Уточнено повідомлення про відсутній рушій до першого встановлення."
+      }
+    ]
+  },
+  {
     "version": "0.4.20",
     "date": "2026-11-21",
     "entries": [
