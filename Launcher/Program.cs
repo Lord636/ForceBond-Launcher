@@ -693,65 +693,26 @@ internal sealed class LauncherForm : Form
             catch (AbandonedMutexException) { ownsLaunch = true; }
             if (!ownsLaunch) throw new InvalidOperationException("Force Bond is already starting. Please wait for the game window.");
 
-            if (OdysseyEngine.Enabled) {
-                var selected = LauncherSettings.Load();
-                if (!discordLaunch && _sessionProgress.RoleplayPreview)
-                {
-
-                    selected = selected with { Mode = "roleplay" };
-                }
-                if (discordLaunch && !selected.DiscordEnabled)
-                    throw new InvalidOperationException("Enable Discord integration in Settings, then accept the invitation again.");
-                var steamProcesses = Process.GetProcessesByName("steam");
-                bool steamRunning = steamProcesses.Length > 0;
-                foreach (var process in steamProcesses) process.Dispose();
-                if (!steamRunning) throw new InvalidOperationException("Start Steam, then launch Force Bond or accept the invitation again.");
-                game = OdysseyEngine.FindRunning();
-                if (game is null) {
-                    if (AnyGameProcess()) throw new InvalidOperationException("Close the original KOTOR II before starting OdysseyMP.");
-                    _lastLogPath = Path.Combine(LauncherSettings.DataDirectory, "OdysseyMP", selected.EngineMode, "engine.log");
-                    game = OdysseyEngine.Start(_gamePath, selected);
-                    await WaitForMainWindowAsync(game, _shutdown.Token);
-                }
-                SetStatus(discordLaunch ? "Force Bond started. Waiting for the Discord invitation..." : "OdysseyMP started. Load your character, then invite through Steam (F8).", Teal);
-                return;
-            }
-            game = FindGameProcess();
-
-            InstallResources(_gamePath);
-            VerifiedGameResources.Record(LauncherSettings.DataDirectory, BuildVersion, _gamePath);
-            if (game is null)
+            var selected = LauncherSettings.Load();
+            if (!discordLaunch && _sessionProgress.RoleplayPreview)
             {
-                GameDisplay.Prepare(_gamePath, LauncherSettings.Load().BorderlessFullscreen);
-                SetStatus("Launching KOTOR II through Steam...", Teal);
-                Process.Start(new ProcessStartInfo(_steamExe, "-applaunch 208580") { UseShellExecute = false });
-                game = await WaitForGameAsync(_shutdown.Token);
+
+                selected = selected with { Mode = "roleplay" };
             }
-            else
-            {
-                GameDisplay.RequireWindowedForRunningGame(_gamePath, LauncherSettings.Load().BorderlessFullscreen);
-                SetStatus("KOTOR II is already running. Connecting Force Bond...", Teal);
+            if (discordLaunch && !selected.DiscordEnabled)
+                throw new InvalidOperationException("Enable Discord integration in Settings, then accept the invitation again.");
+            var steamProcesses = Process.GetProcessesByName("steam");
+            bool steamRunning = steamProcesses.Length > 0;
+            foreach (var process in steamProcesses) process.Dispose();
+            if (!steamRunning) throw new InvalidOperationException("Start Steam, then launch Force Bond or accept the invitation again.");
+            game = OdysseyEngine.FindRunning();
+            if (game is null) {
+                if (AnyGameProcess()) throw new InvalidOperationException("Close the original KOTOR II before starting OdysseyMP.");
+                _lastLogPath = Path.Combine(LauncherSettings.DataDirectory, "OdysseyMP", selected.EngineMode, "engine.log");
+                game = OdysseyEngine.Start(_gamePath, selected);
+                await WaitForMainWindowAsync(game, _shutdown.Token);
             }
-
-            if (game is null) throw new TimeoutException("KOTOR II did not start. Launch it through Steam, then try again.");
-            await WaitForMainWindowAsync(game, _shutdown.Token);
-            if (IsRuntimeLoaded(game))
-            {
-                SetStatus("Runtime loaded. Load Peragus - Administration Level and watch the session status.", Teal);
-                _playButton.Text = "GAME RUNNING";
-                return;
-            }
-
-            string support = Path.Combine(AppContext.BaseDirectory, "Support");
-            string runtime = Path.Combine(support, "OdysseyMPCoop.dll");
-            if (!File.Exists(runtime))
-                throw new FileNotFoundException("Force Bond support files are missing. Reinstall the launcher package.");
-
-            SetStatus("Connecting Force Bond to the game...", Teal);
-            await Task.Run(() => GameInjector.Inject(game, runtime), _shutdown.Token);
-
-            _playButton.Text = "GAME RUNNING";
-            SetStatus("Runtime loaded. Load Peragus - Administration Level; invite through Steam Friends.", Teal);
+            SetStatus(discordLaunch ? "Force Bond started. Waiting for the Discord invitation..." : "OdysseyMP started. Load your character, then invite through Steam (F8).", Teal);
         }
         catch (OperationCanceledException)
         {
@@ -981,19 +942,6 @@ internal sealed class LauncherForm : Form
             }
             catch { }
             process.Dispose();
-        }
-        return null;
-    }
-
-    private async Task<Process?> WaitForGameAsync(CancellationToken token)
-    {
-        DateTime deadline = DateTime.UtcNow.AddMinutes(3);
-        while (DateTime.UtcNow < deadline)
-        {
-            token.ThrowIfCancellationRequested();
-            Process? process = FindGameProcess();
-            if (process is not null) return process;
-            await Task.Delay(1000, token);
         }
         return null;
     }

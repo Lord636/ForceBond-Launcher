@@ -45,4 +45,6 @@ dotnet build Updater/ForceBond.Updater.csproj
 
 The source export includes the Windows launcher and updater. The game engine and game files are distributed separately. Discord authorization and automatic updates are disabled in source builds by default. The official launcher downloads are configured for the official update service.
 
+To check a published build against Windows Defender, run `powershell -NoProfile -File tools/defender_scan.ps1 <file or folder> ...`. To list or unpack the files inside a single-file `ForceBond.exe` and scan them one by one, run `python tools/bundle_list.py ForceBond.exe [folder]`.
+
 The launcher and updater source code is licensed under [GPL-3.0-only](LICENSE). Project artwork, logos, and third-party marks are excluded from that license.
