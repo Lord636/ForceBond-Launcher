@@ -1,7 +1,7 @@
 <div align="center">
   <img src="logo.png" width="112" alt="Force Bond logo">
 
-# KOTOR II: Force Bond
+# Force Bond
 
 **The official launcher for the unofficial co-op mod for Knights of the Old Republic II — The Sith Lords.**
 
