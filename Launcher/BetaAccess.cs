@@ -147,6 +147,7 @@ internal sealed class BetaAccessWindow : UtilityWindow
     private readonly Label _status,_notice;
     private readonly StyledButton _signIn,_signOut,_check;
     private bool _updatesAllowed;
+    private bool _running;
     internal bool CheckForUpdates { get; private set; }
     internal BetaAccessWindow():base("Closed beta access",new Size(620,460))
     {
@@ -158,10 +159,10 @@ internal sealed class BetaAccessWindow : UtilityWindow
         Controls.AddRange([_signIn,_signOut,_check]);
         _signIn.Enabled=_signOut.Enabled=_check.Enabled=false;
         _check.Click+=async(_,_)=>{
-            if(!_updatesAllowed) {await Run(RefreshAccess);return;}
+            if(!_updatesAllowed) {await Run(RefreshAccess,true);return;}
             CheckForUpdates=true;DialogResult=DialogResult.OK;Close();
         };
-        _signIn.Click+=async(_,_)=>await Run(async()=>{_status.Text=L.T("Complete sign-in in your browser, then return here.");await BetaAccess.SignIn(_stop.Token);await RefreshAccess();});
+        _signIn.Click+=async(_,_)=>await Run(async()=>{_status.Text=L.T("Complete sign-in in your browser, then return here.");await BetaAccess.SignIn(_stop.Token);await RefreshAccess();},true);
         _signOut.Click+=async(_,_)=>await Run(async()=>{await BetaAccess.SignOut(_stop.Token);await RefreshAccess();});
         Shown+=async(_,_)=>await Run(RefreshAccess);
         FormClosing+=(_,_)=>_stop.Cancel();
@@ -187,13 +188,15 @@ internal sealed class BetaAccessWindow : UtilityWindow
         _updatesAllowed=decision.Allowed;
         _status.Text=L.T(decision.Allowed?"Beta access granted. Downloads and updates are available.":decision.Reason=="sign-in-required"?"Sign in with Discord to check beta access.":"Access requires the Playtester or Syndicate Corp. role on our Discord server.");
     }
-    private async Task Run(Func<Task> operation)
+    private async Task Run(Func<Task> operation,bool offerUpdate=false)
     {
+        if(_running || IsDisposed || _stop.IsCancellationRequested)return;
+        _running=true;
         _updatesAllowed=false;
         _signIn.Enabled=_signOut.Enabled=_check.Enabled=false;
         try {
             await operation();
-            if(_updatesAllowed && !IsDisposed && !_stop.IsCancellationRequested) {
+            if(offerUpdate && _updatesAllowed && !IsDisposed && !_stop.IsCancellationRequested) {
                 CheckForUpdates=true;
                 DialogResult=DialogResult.OK;
                 Close();
@@ -219,6 +222,7 @@ internal sealed class BetaAccessWindow : UtilityWindow
         }
         finally
         {
+            _running=false;
             if(!IsDisposed) {
                 _signIn.Visible=_signOut.Visible=!BetaAccess.PublicMode;
                 bool signedIn=BetaAccess.Session() is not null;

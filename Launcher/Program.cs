@@ -228,10 +228,14 @@ internal sealed class LauncherForm : Form
         _accessButton.BorderColor = TealDim; _accessButton.Cursor = Cursors.Hand;
         _accessButton.Font = new Font("Segoe UI", 8, FontStyle.Bold);
         _accessButton.Click += async (_, _) => {
+            if(!_accessButton.Enabled)return;
+            _accessButton.Enabled=false;
+            try {
             using var dialog = new BetaAccessWindow(); dialog.ShowDialog(this);
 
             if(dialog.CheckForUpdates && !SessionProgress.RoleplayAccess)await LauncherUpdates.CheckAsync(this, _shutdown.Token);
             if(!IsDisposed)_accessButton.Visible = !BetaAccess.PublicMode;
+            } finally {if(!IsDisposed)_accessButton.Enabled=true;}
         };
         header.Controls.Add(_accessButton);
         if (_showPatchSidebar) header.Controls.Add(new Label

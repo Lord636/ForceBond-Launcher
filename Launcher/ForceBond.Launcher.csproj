@@ -10,8 +10,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PlatformTarget>x86</PlatformTarget>
-    <Version>0.4.20</Version>
-    <InformationalVersion>0.4.20-closed-beta.20261121</InformationalVersion>
+    <Version>0.4.38</Version>
+    <InformationalVersion>0.4.38-closed-beta.20261205</InformationalVersion>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Updates\UpdateFiles.cs" Link="UpdateFiles.cs" />
