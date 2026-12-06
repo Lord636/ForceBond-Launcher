@@ -129,6 +129,20 @@ internal static class Program
         Check("server addresses validated", RoleplaySource.ValidServer("137.23.12.47:28100") && RoleplaySource.ValidServer("play.example.com:1") && !RoleplaySource.ValidServer("evil;calc:80") && !RoleplaySource.ValidServer("host:99999") && !RoleplaySource.ValidServer("host") && !RoleplaySource.ValidServer("--game:5"));
         Check("feed without a key stays disabled", !RoleplaySource.Parse("{\"Product\":\"roleplay\",\"ManifestUrl\":\"https://x\",\"PublicKeyPem\":\"\",\"Server\":\"a:1\"}"u8.ToArray()).Enabled);
 
+        // Access gate (Discord sign-in plus the Syndicate Team role)
+        Check("signed out is asked to sign in", RoleplayGate.Evaluate(false, false, "sign-in-required", false) == RoleplayAccessState.SignedOut);
+        Check("no saved session is signed out even if the service said allowed", RoleplayGate.Evaluate(false, true, null, true) == RoleplayAccessState.SignedOut);
+        Check("rejected session is signed out", RoleplayGate.Evaluate(true, false, "sign-in-required", false) == RoleplayAccessState.SignedOut);
+        Check("beta access without the Roleplay role is refused", RoleplayGate.Evaluate(true, true, null, false) == RoleplayAccessState.NoRole);
+        Check("Roleplay role without beta access is refused", RoleplayGate.Evaluate(true, false, "missing-role", true) == RoleplayAccessState.NoRole);
+        Check("beta access with the Roleplay role opens Roleplay", RoleplayGate.Evaluate(true, true, null, true) == RoleplayAccessState.Open);
+        Check("public mode: an allowed account without the Roleplay role is still refused", RoleplayGate.Evaluate(true, true, "public", false) == RoleplayAccessState.NoRole);
+        Check("public mode: an allowed account with the Roleplay role opens Roleplay", RoleplayGate.Evaluate(true, true, "public", true) == RoleplayAccessState.Open);
+        Check("an unreachable service does not open Roleplay", RoleplayGate.Evaluate(true, true, "verification-unavailable", true) == RoleplayAccessState.Unverified);
+        var policy = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "access-policy.json"))).RootElement;
+        Check("policy lists the Syndicate Team role for Roleplay", policy.GetProperty("roleplayRoles").EnumerateArray().Any(r => r.GetProperty("name").GetString() == "Syndicate Team" && r.GetProperty("id").GetString()!.Length > 0));
+        Check("policy keeps the Story roles unchanged", policy.GetProperty("allowedRoles").EnumerateArray().Select(r => r.GetProperty("name").GetString()).SequenceEqual(["Playtester", "Syndicate Corp."]));
+
         // Steam games
         string lib = Path.Combine(work, "SteamLib"); Directory.CreateDirectory(Path.Combine(lib, "steamapps", "common"));
         Check("both games missing", SteamGames.Problem(SteamGame.Kotor1, null)!.StartsWith("KOTOR I was not found") && SteamGames.Problem(SteamGame.Kotor2, "C:\\nope")!.StartsWith("KOTOR II was not found"));

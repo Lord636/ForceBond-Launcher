@@ -17,6 +17,8 @@ internal static class RoleplayApp
     public static string? LocalFeed => Env("FORCEBOND_RP_LOCAL_FEED");
     public static string? PreviewState => Env("FORCEBOND_RP_PREVIEW_STATE");
     public static string? TestGames => Environment.GetEnvironmentVariable("FORCEBOND_RP_TEST_GAMES");
+    // FORCEBOND_RP_PREVIEW_ACCESS (open, signedout, norole, unverified) fakes the access result in --preview runs only; a preview run with no value shows Open.
+    public static string? PreviewAccess => Env("FORCEBOND_RP_PREVIEW_ACCESS");
     public static string Server => RoleplayLaunch.DefaultServer(Store, Source);
 
     private static RoleplaySource LoadSource()
@@ -69,7 +71,10 @@ internal sealed partial class LauncherForm
     private RoleplayStore.Installed? _rpInstalled;
     private string? _rpInstalledError;
     private (SignedRelease Signed, ReleaseManifest Manifest)? _rpOffered;
-    private bool _rpLoaded, _rpLoadStarted, _rpBusy, _rpFeedFailed;
+    private bool _rpLoaded, _rpLoadStarted, _rpBusy, _rpFeedFailed, _rpAccessBusy;
+    private RoleplayAccessState _rpAccess = RoleplayAccessState.Checking;
+    private DateTime _rpAccessChecked = DateTime.MinValue;
+    private bool AccessButtonVisible => _sessionProgress.RoleplaySelected || !BetaAccess.PublicMode;
     private string? _rpLastStatus;
     private DateTime _rpFeedChecked = DateTime.MinValue;
     // A screenshot run must never take the keyboard focus from whatever the player is doing.
@@ -83,7 +88,8 @@ internal sealed partial class LauncherForm
         if (_tagline is not null) _tagline.Text = rp ? "ONE GALAXY. YOUR STORY." : "ONE PARTY. ONE GALACTIC JOURNEY.";
         if (_modeLabel is not null) _modeLabel.Text = rp ? "ROLEPLAY" : "STEAM CO-OP";
         if (_modsButton is not null) _modsButton.Visible = !rp;
-        _accessButton.Visible = !rp && !BetaAccess.PublicMode; // Roleplay has no beta-access gate
+        _accessButton.Visible = AccessButtonVisible; // Roleplay always needs the Discord sign-in, even in public release mode
+        _accessButton.Text = rp ? "ROLEPLAY ACCESS" : "BETA ACCESS";
         if (_chooseButton is not null) _chooseButton.Text = rp ? "CHANGE GAME FOLDERS" : "CHANGE GAME FOLDER";
         _pathLabel.Size = rp ? new Size(525, 36) : new Size(525, 24);
         _patchLog.Roleplay = rp; _patchLog.Reload();
@@ -95,13 +101,14 @@ internal sealed partial class LauncherForm
     // Reads the installed Roleplay files (every file is hashed, so this runs once in the background) and asks the feed what is new.
     private void StartRoleplayLoad()
     {
-        if (_rpLoadStarted) { CheckRoleplayFeedAgain(); return; }
+        if (_rpLoadStarted) { CheckRoleplayAccessAgain(); return; }
         _rpLoadStarted = true;
         if (IsPreviewRun)
         {
             // Screenshots: read the installed files on the spot, never touch the network.
             try { if (RoleplayApp.Source.Enabled) _rpInstalled = RoleplayApp.Store.ResolveCurrent(RoleplayApp.Source.PublicKeyPem); }
             catch (Exception ex) when (ex is InvalidDataException or IOException or JsonException) { _rpInstalledError = ex.Message; }
+            _rpAccess = RoleplayApp.PreviewAccess?.ToLowerInvariant() switch { "signedout" => RoleplayAccessState.SignedOut, "norole" => RoleplayAccessState.NoRole, "unverified" => RoleplayAccessState.Unverified, _ => RoleplayAccessState.Open };
             _rpLoaded = true; return;
         }
         _ = Task.Run(() =>
@@ -114,15 +121,61 @@ internal sealed partial class LauncherForm
             }
             catch (Exception ex) when (ex is InvalidDataException or IOException or JsonException or FormatException or UnauthorizedAccessException)
             { error = ex.Message; RoleplayApp.Log("Installed files failed verification: " + ex.Message); }
-            if (!IsDisposed) BeginInvoke(() => { _rpInstalled = installed; _rpInstalledError = error; _rpLoaded = true; RefreshEnvironment(); CheckRoleplayFeedAgain(); });
+            if (!IsDisposed) BeginInvoke(() => { _rpInstalled = installed; _rpInstalledError = error; _rpLoaded = true; RefreshEnvironment(); CheckRoleplayAccessAgain(); });
         });
     }
 
     private void CheckRoleplayFeedAgain()
     {
-        if (IsPreviewRun || !RoleplayApp.Source.Enabled || _rpBusy || DateTime.UtcNow - _rpFeedChecked < TimeSpan.FromMinutes(10)) return;
+        if (IsPreviewRun || _rpAccess != RoleplayAccessState.Open || !RoleplayApp.Source.Enabled || _rpBusy || DateTime.UtcNow - _rpFeedChecked < TimeSpan.FromMinutes(10)) return;
         _rpFeedChecked = DateTime.UtcNow;
         _ = CheckRoleplayFeedAsync();
+    }
+
+    // Roleplay opens only when the access service says the signed-in account is allowed and holds the Syndicate Team role.
+    private void CheckRoleplayAccessAgain()
+    {
+        var limit = _rpAccess == RoleplayAccessState.Open ? TimeSpan.FromMinutes(10) : TimeSpan.FromSeconds(20);
+        if (IsPreviewRun || _rpAccessBusy || DateTime.UtcNow - _rpAccessChecked < limit) { CheckRoleplayFeedAgain(); return; }
+        _ = CheckRoleplayAccessAsync();
+    }
+
+    private async Task CheckRoleplayAccessAsync()
+    {
+        if (_rpAccessBusy) return;
+        _rpAccessBusy = true;
+        if (_rpAccess != RoleplayAccessState.Open) _rpAccess = RoleplayAccessState.Checking;
+        var state = RoleplayAccessState.Unverified;
+        try
+        {
+            if (BetaAccess.Configured)
+            {
+                if (BetaAccess.Session() is null) state = RoleplayAccessState.SignedOut;
+                else
+                {
+                    using var deadline = CancellationTokenSource.CreateLinkedTokenSource(_shutdown.Token); deadline.CancelAfter(TimeSpan.FromSeconds(90));
+                    var decision = await BetaAccess.Account(deadline.Token);
+                    state = RoleplayGate.Evaluate(BetaAccess.Session() is not null, decision.Allowed, decision.Reason, decision.RoleplayAllowed);
+                    RoleplayApp.Log("Access check: " + state);
+                }
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !_shutdown.IsCancellationRequested) { RoleplayApp.Log("Access check failed: " + ex.GetType().Name); }
+        if (IsDisposed) return;
+        _rpAccess = state; _rpAccessChecked = DateTime.UtcNow; _rpAccessBusy = false;
+        if (state == RoleplayAccessState.Open) _rpFeedChecked = DateTime.MinValue; else _rpOffered = null;
+        _rpLastStatus = null;
+        if (IsHandleCreated) RefreshEnvironment();
+        CheckRoleplayFeedAgain();
+    }
+
+    private async Task ShowRoleplayAccessAsync()
+    {
+        if (_rpAccessBusy) return;
+        _rpAccessBusy = true;
+        try { using var dialog = new BetaAccessWindow(roleplay: true); dialog.ShowDialog(this); }
+        finally { _rpAccessBusy = false; }
+        if (!IsDisposed) await CheckRoleplayAccessAsync();
     }
 
     private async Task<(SignedRelease Signed, ReleaseManifest Manifest)> FetchRoleplayOfferAsync(CancellationToken token)
@@ -180,6 +233,17 @@ internal sealed partial class LauncherForm
         if (isRunning) { runtime = "RUNNING"; button = "ROLEPLAY RUNNING"; enable = false; title = "YOU ARE IN THE GALAXY"; detail = "Roleplay is running."; status = "Roleplay is running. Choose your character in its window."; }
         else if (!configured) { runtime = "NOT AVAILABLE YET"; button = "NOT AVAILABLE YET"; enable = false; title = "COMING SOON"; detail = "The Roleplay download is not ready yet."; status = "The Roleplay download is not available yet. Check back soon."; statusWarn = true; }
         else if (!_rpLoaded) { runtime = "CHECKING"; button = "CHECKING..."; enable = false; title = "ENTER THE GALAXY"; detail = "Checking your Roleplay files."; status = "Checking your Roleplay files..."; }
+        else if (_rpAccess != RoleplayAccessState.Open)
+        {
+            title = "ROLEPLAY ACCESS NEEDED"; statusWarn = true; enable = !busy && _rpAccess != RoleplayAccessState.Checking;
+            switch (_rpAccess)
+            {
+                case RoleplayAccessState.Checking: runtime = "CHECKING"; button = "CHECKING..."; title = "ENTER THE GALAXY"; detail = "Checking your Roleplay access."; status = "Checking your Roleplay access..."; statusWarn = false; break;
+                case RoleplayAccessState.SignedOut: runtime = "SIGN IN REQUIRED"; button = "SIGN IN WITH DISCORD"; title = "SIGN IN TO CONTINUE"; detail = "Roleplay needs a Discord sign-in."; status = "Sign in with Discord to check your Roleplay access."; break;
+                case RoleplayAccessState.Unverified: runtime = "NOT VERIFIED"; button = "CHECK ACCESS AGAIN"; detail = "Your access could not be checked."; status = "Could not verify your Roleplay access. Check your connection and try again."; break;
+                default: runtime = "ACCESS NEEDED"; button = "ROLEPLAY ACCESS"; detail = "Your account does not have access to Roleplay."; status = "Roleplay needs the Syndicate Team role on the Force Bond Discord server."; break;
+            }
+        }
         else if (damaged) { runtime = "NEEDS REPAIR"; button = "REPAIR ROLEPLAY"; enable = !busy; title = "ONE MORE STEP"; detail = "Some Roleplay files are damaged."; status = "Some Roleplay files are damaged. Press Repair Roleplay to download them again."; statusWarn = true; }
         else if (_rpInstalled is null && _rpFeedFailed) { runtime = "NOT AVAILABLE YET"; button = "NOT AVAILABLE YET"; enable = false; title = "COMING SOON"; detail = "The Roleplay download is not ready yet."; status = "The Roleplay download is not available yet. Check back soon."; statusWarn = true; }
         else if (_rpInstalled is null) { runtime = "NOT INSTALLED"; button = "INSTALL ROLEPLAY"; enable = !busy && games.Ready; title = "ENTER THE GALAXY"; detail = "Roleplay is not installed yet."; status = _rpFeedFailed ? "Press Install Roleplay to download it." : "Press Install Roleplay to download it."; }
@@ -188,8 +252,8 @@ internal sealed partial class LauncherForm
         else { runtime = "VERSION " + _rpInstalled.Manifest.Version; button = "PLAY ROLEPLAY"; enable = !busy && games.Ready; title = games.Ready ? "READY WHEN YOU ARE" : "ONE MORE STEP"; detail = games.Ready ? "Version " + _rpInstalled.Manifest.Version + " is installed." : "Roleplay needs both games."; status = games.Ready ? "Ready. Press Play Roleplay to enter the galaxy." : games.K1Problem ?? games.K2Problem!; statusWarn = !games.Ready; }
         if (RoleplayApp.PreviewState == "installing") { runtime = "INSTALLING"; button = "INSTALLING..."; enable = false; title = "PREPARING ROLEPLAY"; detail = "Downloading and checking the files."; status = "Downloading Roleplay... 42%"; }
         // Missing games also block installing's last step, so say so up front without stopping the download.
-        if (!isRunning && configured && _rpLoaded && !games.Ready && _rpInstalled is null && !damaged) { status = games.K1Problem ?? games.K2Problem!; statusWarn = true; }
-        bool good = isRunning || (configured && _rpLoaded && _rpInstalled is not null && !damaged && !update && !coopRunning);
+        if (!isRunning && configured && _rpLoaded && _rpAccess == RoleplayAccessState.Open && !games.Ready && _rpInstalled is null && !damaged) { status = games.K1Problem ?? games.K2Problem!; statusWarn = true; }
+        bool good = isRunning || (configured && _rpLoaded && _rpAccess == RoleplayAccessState.Open && _rpInstalled is not null && !damaged && !update && !coopRunning);
         _runtimeStatus.Text = runtime; _runtimeStatus.ForeColor = good ? Teal : Gold;
         _playButton.Text = button; _playButton.Enabled = enable;
         _sessionProgress.SetRoleplayState(title, detail, isRunning, busy);
@@ -209,6 +273,7 @@ internal sealed partial class LauncherForm
     private async Task RoleplayPrimaryAsync()
     {
         if (_working || _rpBusy || !RoleplayApp.Source.Enabled || !_rpLoaded) return;
+        if (_rpAccess != RoleplayAccessState.Open) { await ShowRoleplayAccessAsync(); return; }
         if (_rpInstalled is null || _rpInstalledError is not null || _rpOffered is not null) await RoleplayInstallAsync();
         else await RoleplayPlayAsync();
     }

@@ -124,3 +124,18 @@ internal static class RoleplayLaunch
         return System.Diagnostics.Process.Start(start) ?? throw new IOException("Roleplay could not be started.");
     }
 }
+
+// Who may download, update and start Roleplay. The access service decides: it must say the account is allowed and that it holds the Syndicate Team role.
+internal enum RoleplayAccessState { Checking, SignedOut, NoRole, Unverified, Open }
+
+internal static class RoleplayGate
+{
+    // signedIn is whether the launcher holds a saved Discord session. The other three values come from the service's /api/account answer.
+    // Public release mode changes nothing here: Roleplay still needs the service to say roleplayAllowed.
+    public static RoleplayAccessState Evaluate(bool signedIn, bool allowed, string? reason, bool roleplayAllowed)
+    {
+        if (!signedIn || reason == "sign-in-required") return RoleplayAccessState.SignedOut;
+        if (reason == "verification-unavailable") return RoleplayAccessState.Unverified;
+        return allowed && roleplayAllowed ? RoleplayAccessState.Open : RoleplayAccessState.NoRole;
+    }
+}

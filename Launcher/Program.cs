@@ -140,7 +140,7 @@ internal sealed partial class LauncherForm : Form
                     await LauncherUpdates.CheckAsync(this, _shutdown.Token);
                 }
 
-                _accessButton.Visible = !BetaAccess.PublicMode && !_sessionProgress.RoleplaySelected;
+                _accessButton.Visible = AccessButtonVisible;
                 if (IsDisposed) return;
                 _working = false;
                 RefreshEnvironment();
@@ -234,10 +234,12 @@ internal sealed partial class LauncherForm : Form
             if(!_accessButton.Enabled)return;
             _accessButton.Enabled=false;
             try {
-            using var dialog = new BetaAccessWindow(); dialog.ShowDialog(this);
+            bool roleplay=_sessionProgress.RoleplaySelected;
+            using var dialog = new BetaAccessWindow(roleplay); dialog.ShowDialog(this);
 
-            if(dialog.CheckForUpdates)await LauncherUpdates.CheckAsync(this, _shutdown.Token);
-            if(!IsDisposed)_accessButton.Visible = !BetaAccess.PublicMode && !_sessionProgress.RoleplaySelected;
+            if(roleplay)await CheckRoleplayAccessAsync();
+            else if(dialog.CheckForUpdates)await LauncherUpdates.CheckAsync(this, _shutdown.Token);
+            if(!IsDisposed)_accessButton.Visible = AccessButtonVisible;
             } finally {if(!IsDisposed)_accessButton.Enabled=true;}
         };
         header.Controls.Add(_accessButton);

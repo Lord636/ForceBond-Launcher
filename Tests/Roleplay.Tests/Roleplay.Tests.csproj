@@ -12,5 +12,6 @@
     <Compile Include="..\..\Updates\UpdateFiles.cs" Link="UpdateFiles.cs" />
     <Compile Include="..\..\Updates\RoleplayRelease.cs" Link="RoleplayRelease.cs" />
     <Compile Include="..\..\Launcher\RoleplayCore.cs" Link="RoleplayCore.cs" />
+    <None Include="..\..\Access\access-policy.json" Link="access-policy.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
