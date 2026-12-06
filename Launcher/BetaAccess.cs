@@ -150,7 +150,7 @@ internal sealed class BetaAccessWindow : UtilityWindow
     private bool _running;
     private readonly bool _roleplay;
     private string NoticeText => _roleplay ? "Roleplay is for the Syndicate Team. Sign in with Discord so the launcher can check your role. This is the same sign-in as Story and Story+." : BetaAccess.Notice;
-    private Func<Task> Refresh => _roleplay ? RefreshRoleplayAccess : RefreshAccess;
+    private Func<Task> RefreshOperation => _roleplay ? RefreshRoleplayAccess : RefreshAccess;
     internal bool CheckForUpdates { get; private set; }
     internal BetaAccessWindow(bool roleplay=false):base(roleplay?"Roleplay access":"Closed beta access",new Size(620,460))
     {
@@ -163,12 +163,12 @@ internal sealed class BetaAccessWindow : UtilityWindow
         Controls.AddRange([_signIn,_signOut,_check]);
         _signIn.Enabled=_signOut.Enabled=_check.Enabled=false;
         _check.Click+=async(_,_)=>{
-            if(!_updatesAllowed) {await Run(Refresh,true);return;}
+            if(!_updatesAllowed) {await Run(RefreshOperation,true);return;}
             CheckForUpdates=true;DialogResult=DialogResult.OK;Close();
         };
-        _signIn.Click+=async(_,_)=>await Run(async()=>{_status.Text=L.T("Complete sign-in in your browser, then return here.");await BetaAccess.SignIn(_stop.Token);await Refresh();},true);
-        _signOut.Click+=async(_,_)=>await Run(async()=>{await BetaAccess.SignOut(_stop.Token);await Refresh();});
-        Shown+=async(_,_)=>await Run(Refresh);
+        _signIn.Click+=async(_,_)=>await Run(async()=>{_status.Text=L.T("Complete sign-in in your browser, then return here.");await BetaAccess.SignIn(_stop.Token);await RefreshOperation();},true);
+        _signOut.Click+=async(_,_)=>await Run(async()=>{await BetaAccess.SignOut(_stop.Token);await RefreshOperation();});
+        Shown+=async(_,_)=>await Run(RefreshOperation);
         FormClosing+=(_,_)=>_stop.Cancel();
         Disposed+=(_,_)=>_stop.Dispose();
         L.Apply(this);

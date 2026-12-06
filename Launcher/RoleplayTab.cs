@@ -273,6 +273,7 @@ internal sealed partial class LauncherForm
     private async Task RoleplayPrimaryAsync()
     {
         if (_working || _rpBusy || !RoleplayApp.Source.Enabled || !_rpLoaded) return;
+        if (IsPreviewRun) return; // a preview run fakes the access result for screenshots, so it never downloads or starts anything
         if (_rpAccess != RoleplayAccessState.Open) { await ShowRoleplayAccessAsync(); return; }
         if (_rpInstalled is null || _rpInstalledError is not null || _rpOffered is not null) await RoleplayInstallAsync();
         else await RoleplayPlayAsync();
