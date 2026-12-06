@@ -63,7 +63,7 @@ internal static class RoleplayApp
 
 internal sealed partial class LauncherForm
 {
-    private Label? _hero, _modeLabel;
+    private Label? _hero, _modeLabel, _tagline;
     private StyledButton? _modsButton;
     private Button? _chooseButton;
     private RoleplayStore.Installed? _rpInstalled;
@@ -80,6 +80,7 @@ internal sealed partial class LauncherForm
     {
         bool rp = _sessionProgress.RoleplaySelected;
         if (_hero is not null) _hero.Text = rp ? "EXPLORE THE GALAXY.\nYOUR STORY." : "EXPLORE THE GALAXY.\nTOGETHER.";
+        if (_tagline is not null) _tagline.Text = rp ? "ONE GALAXY. YOUR STORY." : "ONE PARTY. ONE GALACTIC JOURNEY.";
         if (_modeLabel is not null) _modeLabel.Text = rp ? "ROLEPLAY" : "STEAM CO-OP";
         if (_modsButton is not null) _modsButton.Visible = !rp;
         _accessButton.Visible = !rp && !BetaAccess.PublicMode; // Roleplay has no beta-access gate
@@ -176,19 +177,20 @@ internal sealed partial class LauncherForm
         bool damaged = _rpInstalledError is not null;
 
         string runtime, button, title, detail, status; bool statusWarn = false; bool enable;
-        if (isRunning) { runtime = "RUNNING"; button = "ROLEPLAY RUNNING"; enable = false; title = "YOU ARE IN THE GALAXY"; detail = "Roleplay is running."; status = "Roleplay is running. Sign in and choose your character in its window."; }
+        if (isRunning) { runtime = "RUNNING"; button = "ROLEPLAY RUNNING"; enable = false; title = "YOU ARE IN THE GALAXY"; detail = "Roleplay is running."; status = "Roleplay is running. Choose your character in its window."; }
         else if (!configured) { runtime = "NOT AVAILABLE YET"; button = "NOT AVAILABLE YET"; enable = false; title = "COMING SOON"; detail = "The Roleplay download is not ready yet."; status = "The Roleplay download is not available yet. Check back soon."; statusWarn = true; }
         else if (!_rpLoaded) { runtime = "CHECKING"; button = "CHECKING..."; enable = false; title = "ENTER THE GALAXY"; detail = "Checking your Roleplay files."; status = "Checking your Roleplay files..."; }
         else if (damaged) { runtime = "NEEDS REPAIR"; button = "REPAIR ROLEPLAY"; enable = !busy; title = "ONE MORE STEP"; detail = "Some Roleplay files are damaged."; status = "Some Roleplay files are damaged. Press Repair Roleplay to download them again."; statusWarn = true; }
         else if (_rpInstalled is null && _rpFeedFailed) { runtime = "NOT AVAILABLE YET"; button = "NOT AVAILABLE YET"; enable = false; title = "COMING SOON"; detail = "The Roleplay download is not ready yet."; status = "The Roleplay download is not available yet. Check back soon."; statusWarn = true; }
-        else if (_rpInstalled is null) { runtime = "NOT INSTALLED"; button = "INSTALL ROLEPLAY"; enable = !busy; title = "ENTER THE GALAXY"; detail = "Roleplay is not installed yet."; status = _rpFeedFailed ? "Press Install Roleplay to download it." : "Press Install Roleplay to download it."; }
+        else if (_rpInstalled is null) { runtime = "NOT INSTALLED"; button = "INSTALL ROLEPLAY"; enable = !busy && games.Ready; title = "ENTER THE GALAXY"; detail = "Roleplay is not installed yet."; status = _rpFeedFailed ? "Press Install Roleplay to download it." : "Press Install Roleplay to download it."; }
         else if (update) { runtime = "UPDATE " + _rpOffered!.Value.Manifest.Version + " READY"; button = "UPDATE ROLEPLAY"; enable = !busy; title = "AN UPDATE IS READY"; detail = "Version " + _rpInstalled.Manifest.Version + " is installed."; status = "A new version of Roleplay is ready. Press Update Roleplay."; }
         else if (coopRunning) { runtime = "VERSION " + _rpInstalled.Manifest.Version; button = "PLAY ROLEPLAY"; enable = false; title = "ONE MORE STEP"; detail = "A co-op game is running."; status = "Close the co-op game before starting Roleplay."; statusWarn = true; }
         else { runtime = "VERSION " + _rpInstalled.Manifest.Version; button = "PLAY ROLEPLAY"; enable = !busy && games.Ready; title = games.Ready ? "READY WHEN YOU ARE" : "ONE MORE STEP"; detail = games.Ready ? "Version " + _rpInstalled.Manifest.Version + " is installed." : "Roleplay needs both games."; status = games.Ready ? "Ready. Press Play Roleplay to enter the galaxy." : games.K1Problem ?? games.K2Problem!; statusWarn = !games.Ready; }
         if (RoleplayApp.PreviewState == "installing") { runtime = "INSTALLING"; button = "INSTALLING..."; enable = false; title = "PREPARING ROLEPLAY"; detail = "Downloading and checking the files."; status = "Downloading Roleplay... 42%"; }
         // Missing games also block installing's last step, so say so up front without stopping the download.
         if (!isRunning && configured && _rpLoaded && !games.Ready && _rpInstalled is null && !damaged) { status = games.K1Problem ?? games.K2Problem!; statusWarn = true; }
-        _runtimeStatus.Text = runtime; _runtimeStatus.ForeColor = enable || isRunning ? Teal : Gold;
+        bool good = isRunning || (configured && _rpLoaded && _rpInstalled is not null && !damaged && !update && !coopRunning);
+        _runtimeStatus.Text = runtime; _runtimeStatus.ForeColor = good ? Teal : Gold;
         _playButton.Text = button; _playButton.Enabled = enable;
         _sessionProgress.SetRoleplayState(title, detail, isRunning, busy);
         string key = status + "|" + statusWarn;
@@ -268,7 +270,7 @@ internal sealed partial class LauncherForm
             var bounds = Screen.PrimaryScreen?.Bounds;
             game = RoleplayLaunch.Start(RoleplayApp.Store, installed, games.K2!, games.K1!, RoleplayApp.Server, RoleplayApp.Settings(), bounds?.Size);
             await WaitForMainWindowAsync(game, _shutdown.Token);
-            SetStatus("Roleplay started. Sign in and choose your character.", Teal);
+            SetStatus("Roleplay started. Choose your character.", Teal);
         }
         catch (OperationCanceledException) { SetStatus("Launch cancelled.", Gold); }
         catch (Exception ex) { RoleplayApp.Log("Launch failed: " + ex.Message); if (!IsDisposed) SetStatus(ex.Message, Gold); }

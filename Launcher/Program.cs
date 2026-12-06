@@ -339,7 +339,7 @@ internal sealed partial class LauncherForm : Form
             bool roleplay = _sessionProgress.GuideMode == "roleplay";
             primary.Title.Text = roleplay ? "THE OFFICIAL SERVER" : "HOST A SESSION";
             primary.Body.Text = roleplay
-                ? "Press Play. Sign in, then pick or make a character, and you are in the world."
+                ? "Press Play, then pick or make a character, and you are in the world."
                 : "Load your save in Force Bond, then press F8 to invite friends through Steam.";
             secondary.Title.Text = roleplay ? "BEFORE YOU PLAY" : "JOIN A FRIEND";
             secondary.Body.Text = roleplay
@@ -370,7 +370,7 @@ internal sealed partial class LauncherForm : Form
             Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
             BackColor = Color.Transparent
         };
-        footer.Controls.Add(new Label
+        footer.Controls.Add(_tagline = new Label
         {
             Text = "ONE PARTY. ONE GALACTIC JOURNEY.",
             AutoSize = false, ForeColor = MutedText, Font = new Font("Segoe UI", 8f, FontStyle.Bold),
